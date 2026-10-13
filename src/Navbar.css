@@ -88,6 +88,7 @@
 .nav-btn-link {
   font-family: var(--font-body);
   font-size: 0.94rem;
+  text-transform: none;
 }
 
 .nav-link::after {
@@ -327,6 +328,10 @@
 .mobile-nav-anchor:hover {
   color: var(--accent-primary);
   transform: translateX(6px);
+}
+
+.mobile-nav-btn {
+  text-transform: none;
 }
 
 .mobile-menu-footer {

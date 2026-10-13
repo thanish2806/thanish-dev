@@ -233,7 +233,7 @@ const Navbar = ({ toggleMenu }) => {
                 onClick={handleContactClick}
                 className="mobile-nav-anchor mobile-nav-btn"
               >
-                About &amp; Contact
+                about &amp; contact
               </button>
             </div>
           </nav>
