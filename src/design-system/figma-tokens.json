@@ -1,0 +1,156 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "Thanish Portfolio Design System",
+  "version": "2.0.0",
+  "color": {
+    "brand": {
+      "accent": {
+        "ember": {
+          "$value": "#ff5a36",
+          "$type": "color",
+          "$description": "Signature Persimmon Ember interactive accent"
+        },
+        "emberLight": {
+          "$value": "#e04422",
+          "$type": "color",
+          "$description": "Light mode high-contrast accent"
+        },
+        "emberHover": {
+          "$value": "#ff6e4d",
+          "$type": "color",
+          "$description": "Hover interaction state"
+        }
+      }
+    },
+    "dark": {
+      "bg": {
+        "primary": { "$value": "#09090b", "$type": "color", "$description": "Deep Obsidian canvas" },
+        "surface": { "$value": "#121215", "$type": "color", "$description": "Secondary surface card" },
+        "elevated": { "$value": "#18181c", "$type": "color", "$description": "Floating card & modal surface" },
+        "glass": { "$value": "rgba(9, 9, 11, 0.78)", "$type": "color", "$description": "Navbar frosted glass" }
+      },
+      "text": {
+        "primary": { "$value": "#f4f4f6", "$type": "color", "$description": "Highest contrast editorial copy" },
+        "secondary": { "$value": "#a1a1aa", "$type": "color", "$description": "Medium contrast metadata & body" },
+        "muted": { "$value": "#52525b", "$type": "color", "$description": "Low contrast captions & index tags" }
+      },
+      "border": {
+        "subtle": { "$value": "rgba(255, 255, 255, 0.08)", "$type": "color", "$description": "Hairline structural borders" },
+        "hover": { "$value": "rgba(255, 255, 255, 0.22)", "$type": "color", "$description": "Active & hover container borders" }
+      }
+    },
+    "light": {
+      "bg": {
+        "primary": { "$value": "#f7f6f2", "$type": "color", "$description": "Warm Alabaster canvas" },
+        "surface": { "$value": "#efede6", "$type": "color", "$description": "Soft tone card background" },
+        "elevated": { "$value": "#ffffff", "$type": "color", "$description": "Pure white elevated card" },
+        "glass": { "$value": "rgba(247, 246, 242, 0.82)", "$type": "color", "$description": "Light frosted glass" }
+      },
+      "text": {
+        "primary": { "$value": "#111113", "$type": "color", "$description": "Deep charcoal headline text" },
+        "secondary": { "$value": "#52525b", "$type": "color", "$description": "Slate secondary body text" },
+        "muted": { "$value": "#8e8e93", "$type": "color", "$description": "Muted captions and indices" }
+      },
+      "border": {
+        "subtle": { "$value": "rgba(15, 15, 18, 0.09)", "$type": "color", "$description": "Subtle outline divider" },
+        "hover": { "$value": "rgba(15, 15, 18, 0.25)", "$type": "color", "$description": "Stronger interactive hover border" }
+      }
+    },
+    "semantic": {
+      "done": { "$value": "#10b981", "$type": "color", "$description": "Emerald success & completed tasks" },
+      "priorityMedium": { "$value": "#f59e0b", "$type": "color", "$description": "Amber active builds & medium priority" },
+      "priorityHigh": { "$value": "#ef4444", "$type": "color", "$description": "Crimson urgent tasks & delete actions" },
+      "voiceEngine": { "$value": "#06b6d4", "$type": "color", "$description": "Cyan speech recognition stream" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "display": {
+        "$value": "League Spartan, -apple-system, BlinkMacSystemFont, sans-serif",
+        "$type": "fontFamily"
+      },
+      "body": {
+        "$value": "Louis George Cafe, sans-serif",
+        "$type": "fontFamily"
+      },
+      "mono": {
+        "$value": "League Spartan, -apple-system, BlinkMacSystemFont, sans-serif",
+        "$type": "fontFamily"
+      }
+    },
+    "fontSize": {
+      "hero": { "$value": "5.6rem", "$type": "dimension" },
+      "h1": { "$value": "3.2rem", "$type": "dimension" },
+      "h2": { "$value": "2.4rem", "$type": "dimension" },
+      "h3": { "$value": "1.75rem", "$type": "dimension" },
+      "bodyLg": { "$value": "1.0625rem", "$type": "dimension" },
+      "body": { "$value": "0.9375rem", "$type": "dimension" },
+      "bodySm": { "$value": "0.85rem", "$type": "dimension" },
+      "eyebrow": { "$value": "0.72rem", "$type": "dimension" },
+      "badge": { "$value": "0.62rem", "$type": "dimension" }
+    },
+    "fontWeight": {
+      "regular": { "$value": "400", "$type": "fontWeight" },
+      "medium": { "$value": "500", "$type": "fontWeight" },
+      "bold": { "$value": "700", "$type": "fontWeight" },
+      "extraBold": { "$value": "800", "$type": "fontWeight" }
+    },
+    "letterSpacing": {
+      "tightest": { "$value": "-0.035em", "$type": "dimension" },
+      "tight": { "$value": "-0.025em", "$type": "dimension" },
+      "normal": { "$value": "0em", "$type": "dimension" },
+      "wide": { "$value": "0.08em", "$type": "dimension" },
+      "widest": { "$value": "0.12em", "$type": "dimension" }
+    }
+  },
+  "spacing": {
+    "2xs": { "$value": "4px", "$type": "dimension" },
+    "xs": { "$value": "8px", "$type": "dimension" },
+    "sm": { "$value": "12px", "$type": "dimension" },
+    "md": { "$value": "16px", "$type": "dimension" },
+    "lg": { "$value": "24px", "$type": "dimension" },
+    "xl": { "$value": "32px", "$type": "dimension" },
+    "2xl": { "$value": "48px", "$type": "dimension" },
+    "3xl": { "$value": "64px", "$type": "dimension" },
+    "4xl": { "$value": "96px", "$type": "dimension" }
+  },
+  "borderRadius": {
+    "none": { "$value": "0px", "$type": "dimension" },
+    "sm": { "$value": "6px", "$type": "dimension" },
+    "md": { "$value": "10px", "$type": "dimension" },
+    "lg": { "$value": "14px", "$type": "dimension" },
+    "xl": { "$value": "20px", "$type": "dimension" },
+    "full": { "$value": "9999px", "$type": "dimension" }
+  },
+  "elevation": {
+    "card": {
+      "$value": "0 24px 48px -12px rgba(0, 0, 0, 0.45)",
+      "$type": "boxShadow"
+    },
+    "cardHover": {
+      "$value": "0 32px 64px -14px rgba(0, 0, 0, 0.6)",
+      "$type": "boxShadow"
+    },
+    "modal": {
+      "$value": "0 32px 64px -16px rgba(0, 0, 0, 0.7)",
+      "$type": "boxShadow"
+    },
+    "accentGlow": {
+      "$value": "0 0 16px rgba(255, 90, 54, 0.5)",
+      "$type": "boxShadow"
+    }
+  },
+  "motion": {
+    "easing": {
+      "easeOutExpo": {
+        "$value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "$type": "cubicBezier"
+      }
+    },
+    "duration": {
+      "fast": { "$value": "150ms", "$type": "duration" },
+      "normal": { "$value": "220ms", "$type": "duration" },
+      "deliberate": { "$value": "450ms", "$type": "duration" }
+    }
+  }
+}

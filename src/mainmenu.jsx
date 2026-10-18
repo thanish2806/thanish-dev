@@ -97,7 +97,7 @@ function Mainmenu({ isVisible, onClose }) {
               interactive experiences.
             </p>
 
-            <div className="modal-quick-facts">
+            {/* <div className="modal-quick-facts">
               <div className="fact-item">
                 <span className="fact-label">LOCATION</span>
                 <span className="fact-val">India // Global Remote</span>
@@ -106,13 +106,13 @@ function Mainmenu({ isVisible, onClose }) {
                 <span className="fact-label">PRIMARY FOCUS</span>
                 <span className="fact-val">React 19, TypeScript, Design Systems</span>
               </div>
-              <div className="fact-item">
+              {/* <div className="fact-item">
                 <span className="fact-label">DIRECT INBOX</span>
                 <a href="mailto:thanishdeveloper@gmail.com" className="fact-link">
                   thanishdeveloper@gmail.com ↗
                 </a>
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Right Column: Direct Contact Form */}

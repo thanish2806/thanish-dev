@@ -1,7 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import HeroBgImg from "./assets/images/HeroSectionBgImg.webp";
-import NanalcafeUi from "./assets/Nanalcafe-Ui/nanalcafe-ui.png";
 import { scrollToProjects } from "./scripts/scrollToProjects.js";
 import "./HeroSection.css";
 
@@ -161,6 +160,9 @@ function HeroSection({ toggleMenu }) {
               </a>
             </div>
           </div>
+
+
+
         </div>
       </div>
     </section>

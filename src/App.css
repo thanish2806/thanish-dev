@@ -74,7 +74,7 @@
   /* Typography */
   --font-display: "League Spartan", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Louis George Cafe", sans-serif;
-  --font-mono: "Azonix", monospace;
+  --font-mono: "League Spartan", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
