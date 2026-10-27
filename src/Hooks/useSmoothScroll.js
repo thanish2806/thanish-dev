@@ -7,17 +7,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Singleton reference for external triggers (e.g. scrollTo)
 let globalLenisInstance = null;
+let currentScrollVelocity = 0;
+let targetScrollVelocity = 0;
 
 export function getLenisInstance() {
   return globalLenisInstance;
+}
+
+/**
+ * Returns the smoothed, normalized scroll velocity for WebGL shaders & physics.
+ * Normalized range roughly -2.0 to 2.0.
+ */
+export function getScrollVelocity() {
+  return currentScrollVelocity;
 }
 
 export function scrollToTarget(target, offset = 0) {
   if (globalLenisInstance) {
     globalLenisInstance.scrollTo(target, {
       offset,
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo.out
     });
   } else {
     const el = typeof target === "string" ? document.querySelector(target) : target;
@@ -32,37 +42,58 @@ export function useSmoothScroll() {
 
   useEffect(() => {
     // Respect reduced motion preference
-    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
+    // Configure GSAP ticker for 120Hz high refresh rate displays
+    gsap.ticker.fps(120);
+    gsap.ticker.lagSmoothing(500, 33);
+
+    // Initialize Lenis with 120fps sub-pixel lerp interpolation
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // ease-out-expo
+      lerp: 0.088, // Sub-pixel lerp step executed every 8.3ms on 120Hz displays
       smoothWheel: true,
-      wheelMultiplier: 1,
+      syncTouch: false,
+      syncTouchLerp: 0.1,
+      wheelMultiplier: 1.0,
       touchMultiplier: 1.5,
-      infinite: false
+      autoRaf: false, // Driven synchronously by 120fps GSAP ticker
+      infinite: false,
     });
 
     lenisRef.current = lenis;
     globalLenisInstance = lenis;
 
-    // Connect Lenis to GSAP ScrollTrigger
-    lenis.on("scroll", ScrollTrigger.update);
+    // Listen to Lenis scroll and capture normalized scroll velocity
+    lenis.on("scroll", (e) => {
+      ScrollTrigger.update();
+      const rawVelocity = e.velocity || 0;
+      targetScrollVelocity = Math.max(-2.5, Math.min(2.5, rawVelocity * 0.08));
+    });
 
+    // 120fps RAF synchronization loop
     const updateTicker = (time) => {
       lenis.raf(time * 1000);
+
+      // Smooth velocity interpolation for shaders
+      currentScrollVelocity += (targetScrollVelocity - currentScrollVelocity) * 0.18;
+      targetScrollVelocity *= 0.90;
     };
 
     gsap.ticker.add(updateTicker);
-    gsap.ticker.lagSmoothing(0);
 
     return () => {
       lenis.destroy();
       gsap.ticker.remove(updateTicker);
       lenisRef.current = null;
       globalLenisInstance = null;
+      currentScrollVelocity = 0;
+      targetScrollVelocity = 0;
     };
   }, []);
 

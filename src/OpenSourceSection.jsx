@@ -5,147 +5,163 @@ import "./OpenSourceSection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LEDGER_EXPERIMENTS = [
+const EXPERIMENTS = [
   {
     idx: "01",
+    label: "EXPERIMENT",
     title: "CSS3 Orbital Physics Preloader",
-    description: "Multi-axis orbital SVG keyframe physics engine designed with zero layout shift and sub-millisecond execution.",
-    tech: "CSS3 KEYFRAMES // SVG",
+    description: "Keyframe-driven orbital SVG physics engine designed with sub-millisecond execution.",
     link: "https://codepen.io/Thanish2806",
-    actionLabel: "View CodePen"
+    color: "#f06449",
+    iconType: "orbital",
   },
   {
     idx: "02",
-    title: "Tactile Reservation State Machine",
-    description: "Two-tap mobile-first reservation flow with instant DOM feedback and spring-damped thumb zone mechanics.",
-    tech: "REACT 19 // STATE MACHINE",
+    label: "WEB API",
+    title: "Voice Speech Recognition HUD",
+    description: "Voice-driven task navigation and real-time audio transcript parsing using Web Speech API.",
     link: "https://github.com/thanish2806",
-    actionLabel: "View Repository"
+    color: "#235aa6",
+    iconType: "speech",
   },
   {
     idx: "03",
-    title: "Sliding Auth Token Switcher",
-    description: "Zero-runtime CSS custom property mode toggle utilizing sliding cubic-bezier pill physics.",
-    tech: "CSS TOKENS // INTERACTION",
-    link: "https://codepen.io/Thanish2806",
-    actionLabel: "View CodePen"
+    label: "ARCHITECTURE",
+    title: "Sliding Token Mode Switcher",
+    description: "Zero-runtime CSS custom properties mode switch using cubic-bezier pill mechanics.",
+    link: "https://github.com/thanish2806",
+    color: "#ef3636",
+    iconType: "tokens",
   },
   {
     idx: "04",
-    title: "Zero-Refresh Micro-Routing Bus",
-    description: "Fluid client-side state router engineered with zero page flushes and automatic scroll position restoration.",
-    tech: "SPA ARCHITECTURE",
-    link: "https://github.com/thanish2806/thanish-portfolio",
-    actionLabel: "View Architecture"
-  },
-  {
-    idx: "05",
-    title: "Obsidian Photon Design System",
-    description: "Cross-platform W3C DTCG design token pipeline with dual-mode high-contrast surface elevation matrix.",
-    tech: "DESIGN SYSTEMS // DTCG",
+    label: "INTERACTIVE UI",
+    title: "Tactile Mobile Reservation Flow",
+    description: "Instant DOM feedback with spring-damped thumb-zone state machines for mobile touch.",
     link: "https://github.com/thanish2806",
-    actionLabel: "View Tokens"
-  }
+    color: "#1c1d25",
+    iconType: "reservation",
+  },
 ];
 
 function OpenSourceSection() {
-  const containerRef = useRef(null);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
     const ctx = gsap.context(() => {
-      gsap.from(".ledger-row", {
+      gsap.from(".experiment-card", {
         opacity: 0,
-        y: 20,
-        stagger: 0.08,
-        duration: 0.85,
+        y: 40,
+        stagger: 0.1,
+        duration: 0.9,
         ease: "expo.out",
         scrollTrigger: {
-          trigger: ".ledger-table",
-          start: "top 82%",
-          once: true
-        }
+          trigger: ".experiments-grid",
+          start: "top 80%",
+          once: true,
+        },
       });
-    }, containerRef);
+    }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
     <section
-      className="editorial-ledger-section"
-      id="opensource"
-      ref={containerRef}
-      aria-label="Engineering Ledger & Open Source Experiments"
+      id="experiments"
+      className="experiments-section"
+      ref={sectionRef}
+      aria-label="Experiments and Open Source"
     >
-      <div className="ledger-container">
-        
-        {/* Section Header */}
-        <div className="ledger-header">
-          <div className="ledger-eyebrow">
-            <span className="eyebrow-text">INDEX // 02 — OPEN SOURCE &amp; LABS</span>
-          </div>
-          <div className="ledger-heading-row">
-            <h2 className="ledger-h2">Interactive Engineering Ledger</h2>
-            <p className="ledger-lead">
-              A curated ledger of frontend UI primitives, interaction physics, and production-tested architecture experiments.
-            </p>
-          </div>
+      {/* Anchor for legacy #opensource links */}
+      <span id="opensource" style={{ position: "absolute", top: 0, visibility: "hidden" }} />
+
+      <div className="experiments-inner-container">
+        {/* Section Heading Area */}
+        <div className="experiments-header-area">
+          <h4 className="section-subtitle">Experiments &amp; Open Source</h4>
+          <h2 className="section-title">Web is fun.</h2>
         </div>
 
-        {/* Full-Width Interactive Horizontal Ledger */}
-        <div className="ledger-table" role="table" aria-label="Interactive Experiments Ledger">
-          {LEDGER_EXPERIMENTS.map((item) => (
+        {/* 4-Card Responsive Grid */}
+        <div className="experiments-grid">
+          {EXPERIMENTS.map((item) => (
             <a
               key={item.idx}
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="ledger-row"
-              role="row"
-              aria-label={`${item.title} - ${item.tech}`}
+              className="experiment-card"
+              aria-label={`Open ${item.title}`}
             >
-              {/* Monospace Index */}
-              <div className="ledger-cell-idx" role="cell">
-                <span className="cell-idx-number">{item.idx}</span>
+              {/* Background Number Mask */}
+              <div className="experiment-number-mask" aria-hidden="true">
+                <span>{item.idx}</span>
               </div>
 
-              {/* Title & Description */}
-              <div className="ledger-cell-main" role="cell">
-                <h3 className="cell-title">{item.title}</h3>
-                <p className="cell-desc">{item.description}</p>
+              {/* Animated Center Circle Preview */}
+              <div className="experiment-circle">
+                <div
+                  className="experiment-circle-inner"
+                  style={{ borderColor: item.color }}
+                >
+                  {item.iconType === "orbital" && (
+                    <div className="preview-orbital">
+                      <span className="dot dot-1" />
+                      <span className="dot dot-2" />
+                    </div>
+                  )}
+                  {item.iconType === "speech" && (
+                    <div className="preview-speech">
+                      <span className="wave wave-1" />
+                      <span className="wave wave-2" />
+                      <span className="wave wave-3" />
+                    </div>
+                  )}
+                  {item.iconType === "tokens" && (
+                    <div className="preview-tokens">
+                      <div className="toggle-pill">
+                        <div className="toggle-thumb" />
+                      </div>
+                    </div>
+                  )}
+                  {item.iconType === "reservation" && (
+                    <div className="preview-reservation">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                      </svg>
+                    </div>
+                  )}
+                </div>
               </div>
 
-              {/* Tech Stack in Azonix */}
-              <div className="ledger-cell-tech" role="cell">
-                <span className="tech-badge">{item.tech}</span>
+              {/* Title & Eyebrow Area */}
+              <div className="experiment-title-area">
+                <div className="experiment-title-label">{item.label}</div>
+                <h3 className="experiment-title">{item.title}</h3>
+                <p className="experiment-desc">{item.description}</p>
               </div>
 
-              {/* Diagonal Arrow Action */}
-              <div className="ledger-cell-arrow" role="cell" aria-hidden="true">
-                <span className="diagonal-arrow">↗</span>
+              {/* Bottom Action Hint */}
+              <div className="experiment-action-area">
+                <span className="experiment-action-btn">
+                  Explore Lab →
+                </span>
               </div>
             </a>
           ))}
         </div>
-
-        {/* Ledger Bottom Colophon */}
-        <div className="ledger-colophon">
-          <span className="colophon-item">STATUS // CONTINUOUS EXPERIMENTATION</span>
-          <span className="colophon-item">ALL PRIMITIVES TESTED FOR ZERO LAYOUT-THRASHING</span>
-          <a
-            href="https://github.com/thanish2806"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="colophon-link"
-          >
-            VIEW ALL REPOSITORIES ON GITHUB ↗
-          </a>
-        </div>
-
       </div>
     </section>
   );

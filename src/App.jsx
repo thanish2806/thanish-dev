@@ -7,6 +7,8 @@ import Project01CaseStudy from "./Project01CaseStudy/P1csmain.jsx";
 import Project02CaseStudy from "./Project02CaseStudy/P2csmain.jsx";
 import Project03CaseStudy from "./Project03CaseStudy/P3csmain.jsx";
 import CustomScrollbar from "./CustomScrollbar.jsx";
+import LiquidDistortionCanvas from "./components/LiquidDistortion/LiquidDistortionCanvas.jsx";
+import Loader from "./loader.jsx";
 import "./App.css";
 
 // Automatically scrolls to top on route transition
@@ -26,7 +28,11 @@ function MainApp() {
 
   return (
     <Router>
+      {/* Editorial Theme-Matching Preloader */}
+      <Loader />
       <ScrollToTop />
+      {/* WebGL Fluid Distortion & Kinetic Flow Canvas */}
+      <LiquidDistortionCanvas />
       <CustomScrollbar />
       <Routes>
         <Route path="/" element={<Home />} />

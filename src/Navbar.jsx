@@ -2,10 +2,11 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { useTheme } from "./ThemeContext.jsx";
 import { scrollToTarget } from "./Hooks/useSmoothScroll.js";
+import myLogoIcon from "./assets/images/my-logo-icon.svg";
 import "./Navbar.css";
 
 const Navbar = ({ toggleMenu }) => {
-  const { theme, isDarkTheme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const isCaseStudyPage = location.pathname !== "/";
@@ -15,7 +16,7 @@ const Navbar = ({ toggleMenu }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      setIsScrolled(window.scrollY > 30);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -26,9 +27,7 @@ const Navbar = ({ toggleMenu }) => {
     if (isMobileOpen) {
       document.body.style.overflow = "hidden";
       const handleKeyDown = (e) => {
-        if (e.key === "Escape") {
-          setIsMobileOpen(false);
-        }
+        if (e.key === "Escape") setIsMobileOpen(false);
       };
       window.addEventListener("keydown", handleKeyDown);
       return () => {
@@ -55,9 +54,9 @@ const Navbar = ({ toggleMenu }) => {
     setIsMobileOpen(false);
     if (isCaseStudyPage) {
       navigate("/");
-      setTimeout(() => scrollToTarget("#projects", -32), 120);
+      setTimeout(() => scrollToTarget("#case-studies", -20), 120);
     } else {
-      scrollToTarget("#projects", -32);
+      scrollToTarget("#case-studies", -20);
     }
   };
 
@@ -66,196 +65,160 @@ const Navbar = ({ toggleMenu }) => {
     setIsMobileOpen(false);
     if (isCaseStudyPage) {
       navigate("/");
-      setTimeout(() => scrollToTarget("#opensource", -32), 120);
+      setTimeout(() => scrollToTarget("#experiments", -20), 120);
     } else {
-      scrollToTarget("#opensource", -32);
+      scrollToTarget("#experiments", -20);
     }
   };
 
-  const handleContactClick = () => {
+  const handleContactClick = (e) => {
+    e.preventDefault();
     setIsMobileOpen(false);
     if (toggleMenu) toggleMenu();
   };
 
   return (
-    <header className={`site-header ${isScrolled ? "nav-scrolled" : ""}`}>
-      <div className="nav-container">
-        {/* Left: Brand Identity (No pulse dot) */}
-        <div className="nav-brand-wrapper">
+    <>
+      <header className={`main-navigation ${isScrolled ? "nav-scrolled" : ""}`}>
+        <div className="nav-content">
+          {/* Brand Logo Emblem */}
           <a
             href="/"
             onClick={handleBrandClick}
-            className="nav-brand"
-            aria-label="Thanish Dev Portfolio - Return to top"
+            className="nav-logo"
+            aria-label="Thanish Dev Portfolio"
           >
-            <span className="nav-brand-text">THANISH P</span>
+            <img
+              src={myLogoIcon}
+              alt="Thanish Logo"
+              className="nav-logo-icon"
+              width="32"
+              height="32"
+            />
+            <span className="brand-name">THANISH</span>
           </a>
-        </div>
 
-        {/* Center: Desktop Navigation with Left-to-Right Underline Scale */}
-        <nav className="nav-links-center" aria-label="Main Navigation">
-          {!isCaseStudyPage ? (
-            <>
-              <a
-                href="#projects"
-                onClick={handleCaseStudiesClick}
-                className="nav-link"
-              >
-                Case Studies
-              </a>
-              <a
-                href="#opensource"
-                onClick={handleExperimentsClick}
-                className="nav-link"
-              >
-                Ledger &amp; Labs
-              </a>
+          {/* Desktop Nav Links */}
+          <ul className="nav-links">
+            {isCaseStudyPage ? (
+              <li>
+                <Link to="/" className="nav-link-item back-home-link">
+                  <span className="back-arrow" aria-hidden="true">←</span> Turn Back Home
+                </Link>
+              </li>
+            ) : (
+              <>
+                <li>
+                  <a
+                    href="#case-studies"
+                    onClick={handleCaseStudiesClick}
+                    className="nav-link-item"
+                  >
+                    Case Studies
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#experiments"
+                    onClick={handleExperimentsClick}
+                    className="nav-link-item"
+                  >
+                    Experiments
+                  </a>
+                </li>
+              </>
+            )}
+
+            <li>
               <button
                 type="button"
                 onClick={handleContactClick}
-                className="nav-link nav-btn-link"
-              >
-                About &amp; Contact
-              </button>
-            </>
-          ) : (
-            <>
-              <Link to="/" className="nav-link nav-back-link">
-                <span className="nav-arrow-left">←</span> Return to Index
-              </Link>
-              <a
-                href="#projects"
-                onClick={handleCaseStudiesClick}
-                className="nav-link"
-              >
-                All Works
-              </a>
-              <button
-                type="button"
-                onClick={handleContactClick}
-                className="nav-link nav-btn-link"
+                className="nav-link-item nav-btn-contact"
               >
                 Contact
               </button>
-            </>
-          )}
-        </nav>
+            </li>
 
-        {/* Right: Actions (Theme Toggle Pill + Primary CTA) */}
-        <div className="nav-actions-right">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="theme-toggle-pill"
-            aria-label={`Switch to ${isDarkTheme ? "light" : "dark"} mode`}
-            title={`Active: ${theme.toUpperCase()} (Click to toggle)`}
-          >
-            <span className="theme-toggle-label">{isDarkTheme ? "DARK" : "LIGHT"}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleContactClick}
-            className="nav-primary-cta"
-          >
-            Get In Touch
-          </button>
-
-          {/* Minimal 2-Line Animated Mobile Hamburger */}
-          <button
-            type="button"
-            className={`hamburger-editorial ${isMobileOpen ? "is-active" : ""}`}
-            onClick={() => setIsMobileOpen((prev) => !prev)}
-            aria-label="Toggle mobile menu"
-            aria-expanded={isMobileOpen}
-          >
-            <span className="h-line h-line-1" />
-            <span className="h-line h-line-2" />
-          </button>
-        </div>
-      </div>
-
-      {/* Full Viewport Editorial Mobile Navigation */}
-      <div
-        className={`mobile-editorial-overlay ${isMobileOpen ? "is-visible" : ""}`}
-        aria-hidden={!isMobileOpen}
-      >
-        <div className="mobile-menu-header">
-          <div className="nav-brand-wrapper">
-            <span className="nav-brand-text">THANISH.DEV</span>
-          </div>
-          <button
-            type="button"
-            className="mobile-close-btn"
-            onClick={() => setIsMobileOpen(false)}
-            aria-label="Close menu"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div className="mobile-menu-content">
-          <nav className="mobile-nav-list">
-            <div className="mobile-nav-item">
-              <span className="mobile-nav-idx">01</span>
-              <a
-                href="/"
-                onClick={handleBrandClick}
-                className="mobile-nav-anchor"
-              >
-                Home Index
-              </a>
-            </div>
-            <div className="mobile-nav-item">
-              <span className="mobile-nav-idx">02</span>
-              <a
-                href="#projects"
-                onClick={handleCaseStudiesClick}
-                className="mobile-nav-anchor"
-              >
-                Case Studies
-              </a>
-            </div>
-            <div className="mobile-nav-item">
-              <span className="mobile-nav-idx">03</span>
-              <a
-                href="#opensource"
-                onClick={handleExperimentsClick}
-                className="mobile-nav-anchor"
-              >
-                Engineering Ledger
-              </a>
-            </div>
-            <div className="mobile-nav-item">
-              <span className="mobile-nav-idx">04</span>
-              <button
-                type="button"
-                onClick={handleContactClick}
-                className="mobile-nav-anchor mobile-nav-btn"
-              >
-                about &amp; contact
-              </button>
-            </div>
-          </nav>
-
-          <div className="mobile-menu-footer">
-            <div className="mobile-footer-row">
-              <span className="mobile-footer-label">ACTIVE THEME</span>
+            {/* Riccardo Zanutta Style Half-Moon Theme Switcher */}
+            <li>
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="theme-toggle-pill"
+                className="nav-theme-btn"
+                aria-label={`Switch theme to ${theme === "dark" ? "light" : "dark"}`}
               >
-                <span className="theme-toggle-label">{isDarkTheme ? "DARK" : "LIGHT"}</span>
+                <svg viewBox="0 0 285.919 285.919" width="18" height="18" fill="currentColor">
+                  <path d="M142.959 0C64.131 0 0 64.132 0 142.96s64.131 142.959 142.959 142.959 142.96-64.131 142.96-142.959S221.787 0 142.959 0zm0 260.919V25c65.043 0 117.96 52.917 117.96 117.96 0 65.043-52.917 117.959-117.96 117.959z" />
+                </svg>
               </button>
-            </div>
-            <p className="mobile-footer-status">
-              Available for full-time frontend engineering &amp; design systems.
-            </p>
+            </li>
+          </ul>
+
+          {/* Animated 3-Bar Hamburger Trigger */}
+          <div
+            className={`nav-toggle ${isMobileOpen ? "is-active" : ""}`}
+            onClick={() => setIsMobileOpen((prev) => !prev)}
+            role="button"
+            tabIndex={0}
+            aria-label="Toggle navigation menu"
+          >
+            <span className="menu-trigger">
+              <i className="menu-trigger-bar top" />
+              <i className="menu-trigger-bar middle" />
+              <i className="menu-trigger-bar bottom" />
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Fullscreen Mobile Drawer */}
+      <div
+        className={`mobile-menu-drawer ${isMobileOpen ? "is-open" : ""}`}
+        aria-hidden={!isMobileOpen}
+      >
+        <div className="mobile-menu-content">
+          <ul className="mobile-nav-links">
+            <li>
+              <a href="/" onClick={handleBrandClick}>
+                Home
+              </a>
+            </li>
+            <li>
+              <a href="#case-studies" onClick={handleCaseStudiesClick}>
+                Case Studies
+              </a>
+            </li>
+            <li>
+              <a href="#experiments" onClick={handleExperimentsClick}>
+                Experiments
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={handleContactClick}
+                className="mobile-contact-btn"
+              >
+                Contact
+              </button>
+            </li>
+          </ul>
+
+          {/* Social Links Row */}
+          <div className="mobile-social-stripe">
+            <a href="https://github.com/thanish2806" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="https://linkedin.com/in/thanish" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href="mailto:thanish2806@gmail.com">
+              Email
+            </a>
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 };
 

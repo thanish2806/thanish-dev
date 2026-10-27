@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Navbar from "./Navbar.jsx";
 import HeroSection from "./HeroSection.jsx";
 import Projects from "./projects.jsx";
-// import OpenSourceSection from "./OpenSourceSection.jsx";
+import OpenSourceSection from "./OpenSourceSection.jsx";
 import Footer from "./footer.jsx";
 import Mainmenu from "./mainmenu.jsx";
 import "./home.css";
@@ -19,7 +19,7 @@ function Home() {
       <main className="home" id="main-content">
         <HeroSection toggleMenu={toggleMenu} />
         <Projects />
-        {/* <OpenSourceSection /> */}
+        <OpenSourceSection />
       </main>
       <Footer />
 

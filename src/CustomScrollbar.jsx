@@ -3,7 +3,6 @@ import { getLenisInstance } from "./Hooks/useSmoothScroll.js";
 import "./CustomScrollbar.css";
 
 export function CustomScrollbar() {
-  const [scrollProgress, setScrollProgress] = useState(0); // 0 to 1
   const [thumbHeight, setThumbHeight] = useState(60);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -12,10 +11,27 @@ export function CustomScrollbar() {
 
   const trackRef = useRef(null);
   const thumbRef = useRef(null);
+  const badgeRef = useRef(null);
   const hideTimeoutRef = useRef(null);
   const dragStartYRef = useRef(0);
   const dragStartScrollRef = useRef(0);
   const maxScrollRef = useRef(0);
+  const progressRef = useRef(0);
+
+  // Directly update thumb position at 120fps with zero React component re-renders
+  const applyThumbTransform = useCallback((progress) => {
+    progressRef.current = progress;
+    if (!thumbRef.current) return;
+    const winHeight = window.innerHeight;
+    const availableTrack = Math.max(0, winHeight - 32 - thumbHeight);
+    const translateY = Math.max(0, progress * availableTrack);
+
+    thumbRef.current.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0)`;
+
+    if (badgeRef.current) {
+      badgeRef.current.textContent = `${Math.round(progress * 100)}%`;
+    }
+  }, [thumbHeight]);
 
   // Recalculate dimensions
   const updateMetrics = useCallback(() => {
@@ -26,11 +42,7 @@ export function CustomScrollbar() {
     const maxScroll = Math.max(1, docHeight - winHeight);
     maxScrollRef.current = maxScroll;
 
-    // Available track height with padding
-    const trackPadding = 32; // 16px top and bottom
-    const availableTrack = winHeight - trackPadding;
-
-    // Proportional thumb height clamped between 40px and 160px
+    const availableTrack = winHeight - 32;
     const computedThumbHeight = Math.max(
       40,
       Math.min(160, (winHeight / docHeight) * availableTrack)
@@ -39,8 +51,8 @@ export function CustomScrollbar() {
 
     const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
     const progress = Math.min(1, Math.max(0, currentScroll / maxScroll));
-    setScrollProgress(progress);
-  }, []);
+    applyThumbTransform(progress);
+  }, [applyThumbTransform]);
 
   // Show scrollbar on activity, then fade out after 1.8s
   const pingVisibility = useCallback(() => {
@@ -54,7 +66,6 @@ export function CustomScrollbar() {
   }, []);
 
   useEffect(() => {
-    // Detect touch-only devices
     if (window.matchMedia("(pointer: coarse)").matches) {
       setIsTouch(true);
     }
@@ -67,7 +78,7 @@ export function CustomScrollbar() {
       if (lenis) {
         clearInterval(pollForLenis);
         const onLenisScroll = (e) => {
-          setScrollProgress(e.progress);
+          applyThumbTransform(e.progress);
           pingVisibility();
         };
         lenis.on("scroll", onLenisScroll);
@@ -75,7 +86,6 @@ export function CustomScrollbar() {
       }
     }, 100);
 
-    // Fallback native scroll listener
     const onNativeScroll = () => {
       if (!getLenisInstance()) {
         const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
@@ -83,7 +93,7 @@ export function CustomScrollbar() {
           1,
           Math.max(0, currentScroll / (maxScrollRef.current || 1))
         );
-        setScrollProgress(progress);
+        applyThumbTransform(progress);
         pingVisibility();
       }
     };
@@ -91,7 +101,6 @@ export function CustomScrollbar() {
     window.addEventListener("scroll", onNativeScroll, { passive: true });
     window.addEventListener("resize", updateMetrics);
 
-    // Awaken on mouse moving near the right edge (within 50px)
     const onMouseMove = (e) => {
       if (window.innerWidth - e.clientX <= 50) {
         pingVisibility();
@@ -107,7 +116,7 @@ export function CustomScrollbar() {
       window.removeEventListener("mousemove", onMouseMove);
       if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
     };
-  }, [updateMetrics, pingVisibility]);
+  }, [updateMetrics, pingVisibility, applyThumbTransform]);
 
   // Handle Dragging
   const handleThumbMouseDown = (e) => {
@@ -183,15 +192,8 @@ export function CustomScrollbar() {
     }
   };
 
-  // Calculate thumb transform Y
-  const availableTrack =
-    typeof window !== "undefined" ? window.innerHeight - 32 - thumbHeight : 0;
-  const thumbTranslateY = Math.max(0, scrollProgress * Math.max(0, availableTrack));
-  const percentText = `${Math.round(scrollProgress * 100)}%`;
-
   return (
     <>
-      {/* Bespoke Floating Custom Scrollbar (Desktop / Tablet) */}
       {!isTouch && (
         <aside
           ref={trackRef}
@@ -203,32 +205,28 @@ export function CustomScrollbar() {
           onClick={handleTrackClick}
           aria-label="Custom scroll controller"
           role="scrollbar"
-          aria-valuenow={Math.round(scrollProgress * 100)}
+          aria-valuenow={Math.round(progressRef.current * 100)}
           aria-valuemin={0}
           aria-valuemax={100}
         >
-          {/* Subtle Hairline Rail */}
           <div className="custom-scrollbar-rail" />
 
-          {/* Smooth Animated Thumb Pill */}
           <div
             ref={thumbRef}
             className="custom-scrollbar-thumb"
             onMouseDown={handleThumbMouseDown}
             style={{
               height: `${thumbHeight}px`,
-              transform: `translate3d(0, ${thumbTranslateY}px, 0)`
             }}
           >
             <div className="thumb-core-pill" />
 
-            {/* Floating Percentage Capsule Badge */}
             <div
               className={`thumb-percentage-badge ${
                 isHovered || isDragging ? "show-badge" : ""
               }`}
             >
-              <span className="badge-percent-num">{percentText}</span>
+              <span ref={badgeRef} className="badge-percent-num">0%</span>
             </div>
           </div>
         </aside>

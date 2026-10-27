@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   TYPOGRAPHY FOUNDATION (Local Fonts in /public/fonts/)
+   TYPOGRAPHY FOUNDATION (Local Fonts in /public/fonts/ + Google Fonts)
    ========================================================================== */
 
 @font-face {
@@ -53,31 +53,38 @@
 }
 
 /* ==========================================================================
-   COLOR SYSTEM & DESIGN TOKENS
+   COLOR SYSTEM & DESIGN TOKENS (Riccardo Zanutta Editorial Palette)
    ========================================================================== */
 
 :root,
 [data-theme="dark"],
 .dark-theme {
-  /* Dark Mode (Default: Deep Obsidian) */
-  --bg-primary: #09090b;
-  --bg-surface: #121215;
-  --bg-elevated: #18181c;
+  /* Dark Obsidian / Charcoal Navy (#1c1d25) */
+  --bg-primary: #1c1d25;
+  --bg-surface: #22232e;
+  --bg-elevated: #292a37;
+  --bg-light-section: #f3f3f3;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(255, 255, 255, 0.22);
-  --text-primary: #f4f4f6;
-  --text-secondary: #a1a1aa;
-  --text-muted: #52525b;
-  --accent-primary: #ff5a36;
-  --nav-glass: rgba(9, 9, 11, 0.78);
+  --text-primary: #ffffff;
+  --text-secondary: #99999d;
+  --text-muted: #6e6e73;
+  --accent-primary: #f06449;
+  --accent-secondary: #ef3636;
+  --accent-gradient: linear-gradient(270deg, #f06449, #ef3636);
+  --accent-blue: #235aa6;
+  --card-overlay-gradient: linear-gradient(270deg, rgba(35, 90, 166, 0.92), rgba(16, 27, 59, 0.92));
+  --nav-glass: rgba(28, 29, 37, 0.88);
 
   /* Typography */
-  --font-display: "League Spartan", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Louis George Cafe", sans-serif;
+  --font-display: "League Spartan", "Helvetica", Arial, sans-serif;
+  --font-serif: "Libre Baskerville", Palatino Linotype, Times New Roman, serif;
+  --font-body: "League Spartan", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "League Spartan", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-signature: cubic-bezier(0.694, 0.048, 0.335, 1);
 
   /* Compatibility bindings for legacy components */
   --primary-color: var(--bg-primary);
@@ -91,19 +98,24 @@
 
 [data-theme="light"],
 .light-theme {
-  /* Light Mode (Warm Alabaster) */
-  --bg-primary: #f7f6f2;
-  --bg-surface: #efede6;
-  --bg-elevated: #ffffff;
+  /* Light Mode */
+  --bg-primary: #ebebeb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f5f5f7;
+  --bg-light-section: #f3f3f3;
   --border-subtle: rgba(15, 15, 18, 0.09);
   --border-hover: rgba(15, 15, 18, 0.25);
-  --text-primary: #111113;
+  --text-primary: #1c1d25;
   --text-secondary: #52525b;
   --text-muted: #8e8e93;
-  --accent-primary: #e04422;
-  --nav-glass: rgba(247, 246, 242, 0.82);
+  --accent-primary: #f06449;
+  --accent-secondary: #ef3636;
+  --accent-gradient: linear-gradient(270deg, #f06449, #ef3636);
+  --accent-blue: #235aa6;
+  --card-overlay-gradient: linear-gradient(270deg, rgba(35, 90, 166, 0.92), rgba(16, 27, 59, 0.92));
+  --nav-glass: rgba(235, 235, 235, 0.88);
 
-  /* Compatibility bindings for legacy components */
+  /* Compatibility bindings */
   --primary-color: var(--bg-primary);
   --secondary-color: var(--text-primary);
   --highlight-text: var(--accent-primary);
@@ -122,7 +134,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto !important;
   overflow-x: hidden;
   max-width: 100vw;
   -webkit-overflow-scrolling: touch;
@@ -145,33 +157,121 @@ body {
 }
 
 /* ==========================================================================
-   TYPOGRAPHY UTILITIES
+   TYPOGRAPHY & EDITORIAL UTILITIES
    ========================================================================== */
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
-.font-body {
-  font-family: var(--font-body);
-  line-height: 1.65;
-  max-width: 58ch;
+.font-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
 }
 
 .font-mono-code {
   font-family: var(--font-mono);
   text-transform: uppercase;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* Riccardo Zanutta Section Headers */
+.section-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  margin: 0 0 3rem 0;
+  line-height: 1.1;
 }
 
 /* ==========================================================================
-   BUTTON & INTERACTION STANDARDS
+   SIGNATURE BUTTON: .the-button.call-to-button
    ========================================================================== */
 
-button,
+.the-button,
+button.the-button,
+a.the-button {
+  cursor: pointer;
+  text-decoration: none;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+  padding: 12px 14px 12px 24px;
+  border-radius: 9999px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(239, 54, 54, 0.35);
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.the-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(239, 54, 54, 0.48);
+}
+
+.the-button .button-text {
+  position: relative;
+  z-index: 10;
+  color: #ffffff;
+}
+
+.the-button .button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  border-radius: 50%;
+  margin-left: 16px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.the-button .button-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: #ef3636;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.the-button:hover .button-icon svg {
+  transform: translateX(3px);
+}
+
+/* Secondary editorial button */
 .btn-editorial {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -179,17 +279,7 @@ button,
   letter-spacing: 0.08em;
   border-radius: 9999px;
   cursor: pointer;
-  transition: transform 0.22s var(--ease-out-expo), background-color 0.22s var(--ease-out-expo), border-color 0.22s var(--ease-out-expo), color 0.22s var(--ease-out-expo);
-}
-
-button:hover,
-.btn-editorial:hover {
-  transform: scale(1.02);
-}
-
-button:active,
-.btn-editorial:active {
-  transform: scale(0.98);
+  transition: transform 0.22s var(--ease-out-expo), background-color 0.22s var(--ease-out-expo);
 }
 
 button:focus-visible,
@@ -205,6 +295,11 @@ a:focus-visible {
 html.lenis,
 html.lenis body {
   height: auto;
+  scroll-behavior: auto !important;
+}
+
+html.lenis {
+  overflow-y: auto;
 }
 
 .lenis.lenis-smooth {
@@ -242,7 +337,6 @@ html.lenis body {
    CUSTOM SCROLLBAR SYSTEM
    ========================================================================== */
 
-/* Modern WebKit Scrollbar Styling (Fallback on HTML) */
 html::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -264,7 +358,6 @@ html::-webkit-scrollbar-thumb:hover {
   background-color: var(--accent-primary);
 }
 
-/* Hide default browser scrollbar on fine pointer devices when floating custom scrollbar is active */
 @media (pointer: fine) {
   html {
     scrollbar-width: none;
@@ -277,5 +370,3 @@ html::-webkit-scrollbar-thumb:hover {
     height: 0 !important;
   }
 }
-
-

@@ -1,171 +1,139 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
-import HeroBgImg from "./assets/images/HeroSectionBgImg.webp";
 import { scrollToProjects } from "./scripts/scrollToProjects.js";
+import SomeShapesPhysics from "./SomeShapesPhysics.jsx";
 import "./HeroSection.css";
 
 function HeroSection({ toggleMenu }) {
   const heroRef = useRef(null);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    // Respect reduced motion
-    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+    // Check reduced motion
+    const prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReducedMotion) {
+      const ctx = gsap.context(() => {
+        const tl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.2 } });
+
+        tl.from(".hero-watermark", {
+          opacity: 0,
+          scale: 0.9,
+          duration: 1.6,
+        })
+          .from(".text-mask-inner", {
+            y: "110%",
+            duration: 1.1,
+            stagger: 0.15,
+          }, "-=1.2")
+          .from(".hero-intro-text", {
+            opacity: 0,
+            y: 20,
+            duration: 0.9,
+          }, "-=0.7")
+          .from(".hero-cta-wrapper", {
+            opacity: 0,
+            y: 20,
+            duration: 0.8,
+          }, "-=0.6")
+          .from(".hero-go-next", {
+            opacity: 0,
+            y: -15,
+            duration: 0.8,
+          }, "-=0.5");
+      }, heroRef);
+
+      return () => ctx.revert();
     }
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.1 } });
-
-      tl.from(".hero-status-badge", {
-        opacity: 0,
-        y: 18,
-        duration: 0.75
-      })
-      .from(".hero-headline", {
-        opacity: 0,
-        y: 28,
-        duration: 1.05
-      }, "-=0.55")
-      .from(".hero-description", {
-        opacity: 0,
-        y: 20,
-        duration: 0.9
-      }, "-=0.75")
-      .from(".hero-cta-group, .hero-metrics-bar", {
-        opacity: 0,
-        y: 20,
-        stagger: 0.1,
-        duration: 0.85
-      }, "-=0.7")
-      .from(".editorial-browser-frame", {
-        opacity: 0,
-        y: 30,
-        duration: 1.15
-      }, "-=0.8");
-    }, heroRef);
-
-    return () => ctx.revert();
   }, []);
 
+  // Watermark subtle parallax
+  const handleMouseMove = (e) => {
+    if (typeof window === "undefined") return;
+    const { clientX, clientY } = e;
+    const x = (clientX / window.innerWidth - 0.5) * 35;
+    const y = (clientY / window.innerHeight - 0.5) * 35;
+    setMousePos({ x, y });
+  };
+
   return (
-    <section className="editorial-hero" ref={heroRef} aria-label="Introduction & Engineering Overview">
-      {/* Ambient Background with Grayscale Contrast & Radial Vignette */}
-      <div className="hero-ambient-canvas" aria-hidden="true">
-        <img
-          src={HeroBgImg}
-          alt=""
-          className="hero-ambient-img"
-          loading="eager"
-        />
-        <div className="hero-vignette-overlay" />
+    <header
+      id="top"
+      className="main-hero"
+      ref={heroRef}
+      onMouseMove={handleMouseMove}
+      aria-label="Thanish - Interactive Front-End Developer"
+    >
+      {/* Interactive Physics Shapes Simulation */}
+      <SomeShapesPhysics />
+
+      {/* Watermark Monogram Emblem */}
+      <div
+        className="hero-watermark"
+        style={{ transform: `translate3d(${mousePos.x * 0.3}px, ${mousePos.y * 0.3}px, 0)` }}
+        aria-hidden="true"
+      >
+        <span className="watermark-letter">T</span>
       </div>
 
-      <div className="hero-container">
-        {/* 2-Column Asymmetrical Grid */}
-        <div className="hero-asymmetric-grid">
-          
-          {/* Left Column: Editorial & Value Proposition */}
-          <div className="hero-editorial-col">
-            {/* Eyebrow Availability Badge (No pulse dot) */}
-            <div className="hero-status-badge">
-              <span className="hero-status-text">
-                AVAILABLE FOR FRONT-END ARCHITECTURE &amp; ROLES
-              </span>
-            </div>
-
-            {/* High-Impact Headline */}
-            <h1 className="hero-headline">
-              Engineering interfaces that feel as <span className="headline-highlight">fast</span> as they look.
-            </h1>
-
-            {/* Value Proposition Description */}
-            <p className="hero-description">
-              I am <strong>Thanish</strong>, an Interactive Front-End Developer and UI Architect.
-              I build digital agency-grade web applications, resilient design token systems,
-              and high-precision interactive user interfaces designed with zero layout-thrashing
-              and measurable business performance.
-            </p>
-
-            {/* CTA Button Group + Key Engineering Metrics */}
-            <div className="hero-cta-group">
-              <button
-                type="button"
-                onClick={scrollToProjects}
-                className="btn-primary-pill"
-              >
-                <span>Explore Case Studies</span>
-                <span className="btn-arrow" aria-hidden="true">↓</span>
-              </button>
-              <button
-                type="button"
-                onClick={toggleMenu}
-                className="btn-secondary-pill"
-                aria-haspopup="dialog"
-              >
-                <span>Contact Me</span>
-                <span className="btn-arrow" aria-hidden="true">↗</span>
-              </button>
-            </div>
-
-            {/* 2-Column Architectural Metrics Bar */}
-            <div className="hero-metrics-bar">
-              <div className="metric-cell">
-                <span className="metric-value">50%</span>
-                <span className="metric-label">Faster Perceived Load Time on Redesigns</span>
-              </div>
-              <div className="metric-divider" aria-hidden="true" />
-              <div className="metric-cell">
-                <span className="metric-value">React 19</span>
-                <span className="metric-label">UI Production Component Systems</span>
-              </div>
-            </div>
-
-            {/* Micro Social Ledger */}
-            <div className="hero-social-ledger">
-              <span className="social-label">INDEX //</span>
-              <a
-                href="https://github.com/thanish2806"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-anchor"
-              >
-                GITHUB
-              </a>
-              <span className="social-sep">/</span>
-              <a
-                href="https://www.linkedin.com/in/thanish-dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-anchor"
-              >
-                LINKEDIN
-              </a>
-              <span className="social-sep">/</span>
-              <a
-                href="https://codepen.io/Thanish2806"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-anchor"
-              >
-                CODEPEN
-              </a>
-              <span className="social-sep">/</span>
-              <a
-                href="https://dribbble.com/thanish2806"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-anchor"
-              >
-                DRIBBBLE
-              </a>
-            </div>
+      {/* Main Content Area */}
+      <div className="main-hero-text">
+        <div className="hero-content-inner">
+          {/* Masked Title Reveal */}
+          <div className="text-loading-mask">
+            <h1 className="main-hero-title text-mask-inner">THANISH</h1>
           </div>
 
+          {/* Masked Subtitle Reveal */}
+          <div className="text-loading-mask subtitle-mask">
+            <h2 className="main-hero-subtitle text-mask-inner">
+              Interactive Front-End Developer
+            </h2>
+          </div>
 
+          {/* Editorial Introduction */}
+          <p className="hero-intro-text">
+            Passionate about interaction design, motion physics, and clean architectural code.
+            Turning complex ideas into bespoke digital experiences that feel as fast as they look.
+          </p>
 
+          {/* Call to action button */}
+          <div className="hero-cta-wrapper">
+            <button
+              type="button"
+              className="the-button call-to-button"
+              onClick={toggleMenu}
+              aria-label="Open About and Contact modal"
+            >
+              <span className="button-text">About &amp; Contact</span>
+              <span className="button-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M8.293 2.293a1 1 0 0 1 1.414 0l5 5a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414-1.414L11.586 9H2a1 1 0 1 1 0-2h9.586L8.293 3.707a1 1 0 0 1 0-1.414z" />
+                </svg>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
-    </section>
+
+      {/* Bottom Scroll Indicator */}
+      <button
+        type="button"
+        className="hero-go-next"
+        onClick={scrollToProjects}
+        aria-label="Scroll to Case Studies"
+      >
+        <span className="go-next-label">Works</span>
+        <span className="the-arrow arrow-down" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </span>
+      </button>
+    </header>
   );
 }
 
