@@ -1,0 +1,108 @@
+/* ==========================================================================
+   HERO AVATAR ART - TRANSPARENT & BORDERLESS VECTOR ENGINE
+   Pure SVG/HTML illustration without card frame, borders, or solid background
+   ========================================================================== */
+
+.hero-avatar-frame {
+  position: relative;
+  width: clamp(300px, 36vw, 540px);
+  aspect-ratio: 764 / 1024;
+  max-height: 72vh;
+  margin: 0 auto;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Ambient Radial Glow Behind the Cutout Character */
+.hero-avatar-ambient-glow {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 105%;
+  height: 105%;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(240, 100, 73, 0.22) 0%,
+    rgba(35, 90, 166, 0.15) 45%,
+    transparent 70%
+  );
+  filter: blur(52px);
+  z-index: 0;
+  pointer-events: none;
+  animation: avatarGlowPulse 7s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .hero-avatar-ambient-glow {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(240, 100, 73, 0.15) 0%,
+    rgba(35, 90, 166, 0.08) 45%,
+    transparent 70%
+  );
+}
+
+@keyframes avatarGlowPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Canvas Wrapper - 100% Transparent, No Border, Organic Drop Shadow */
+.hero-avatar-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.65))
+          drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+  /* Soft bottom dissipation into the background */
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+[data-theme="light"] .hero-avatar-canvas {
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.2))
+          drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+}
+
+/* Vector SVG rendering */
+.hero-avatar-vector {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: none;
+  background: transparent;
+  shape-rendering: geometricPrecision;
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 992px) {
+  .hero-avatar-frame {
+    width: clamp(260px, 50vw, 420px);
+    max-height: 60vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-avatar-frame {
+    width: clamp(230px, 70vw, 320px);
+    max-height: 50vh;
+  }
+}

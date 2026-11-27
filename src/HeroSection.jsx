@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { scrollToProjects } from "./scripts/scrollToProjects.js";
 import SomeShapesPhysics from "./SomeShapesPhysics.jsx";
+import HeroAvatarArt from "./HeroAvatarArt.jsx";
 import "./HeroSection.css";
 
 function HeroSection({ toggleMenu }) {
@@ -69,13 +70,13 @@ function HeroSection({ toggleMenu }) {
       {/* Interactive Physics Shapes Simulation */}
       <SomeShapesPhysics />
 
-      {/* Watermark Monogram Emblem */}
+      {/* Illustrated Portrait Art (replaces T background) */}
       <div
-        className="hero-watermark"
-        style={{ transform: `translate3d(${mousePos.x * 0.3}px, ${mousePos.y * 0.3}px, 0)` }}
+        className="hero-watermark hero-avatar-watermark"
+        style={{ transform: `translate3d(${mousePos.x * 0.35}px, ${mousePos.y * 0.35}px, 0)` }}
         aria-hidden="true"
       >
-        <span className="watermark-letter">T</span>
+        <HeroAvatarArt />
       </div>
 
       {/* Main Content Area */}
